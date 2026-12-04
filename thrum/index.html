@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Thrum — Find a movie, together."
-description: "Thrum is a movie-matching app for couples, families, and friends — swipe together and find something everyone wants to watch."
+title: "Thrum — Find a movie. Alone or together."
+description: "Thrum is a free app for finding a movie or show to watch: on your own, with a partner, or with family and friends. Swipe through what is on your streaming services, build your own library, or match."
 image: /assets/images/thrum-og-image.png
 full_bleed: true
 ---
@@ -444,6 +444,12 @@ full_bleed: true
   /* Two phones side by side (the Taste section). */
   .phone-pair { display: flex; justify-content: center; align-items: flex-start; gap: clamp(28px, 6vw, 80px); margin-top: 8px; }
   .phone-pair .phone-fig { margin: 0; text-align: center; }
+  /* Three phones in a row (On your own). They wrap to two and one on a narrow screen. */
+  .phone-pair.phone-trio { flex-wrap: wrap; gap: clamp(20px, 3vw, 44px); }
+  .phone-pair.phone-trio { --trio-w: clamp(150px, 22vw, 270px); }
+  .phone-pair.phone-trio .phone-fig { width: var(--trio-w); }
+  .phone-pair.phone-trio .phone-frame { width: var(--trio-w); }
+  .phone-pair.phone-trio figcaption { font-size: 16px; }
   .phone-pair .phone-frame { width: clamp(150px, 24vw, 300px); }
   .phone-pair figcaption { margin-top: 22px; color: var(--ink-soft); font-size: 17px; }
   @media (max-width: 760px) {
@@ -452,6 +458,9 @@ full_bleed: true
     .quick-picks-grid .phone-pair { order: -1; gap: 16px; }
     .quick-picks-grid .phone-pair .phone-frame { width: clamp(120px, 37vw, 190px); }
     .phone-pair .phone-frame { width: clamp(120px, 37vw, 190px); }
+    .phone-pair.phone-trio { margin: 8px -36px 0; gap: 16px; }
+    .phone-pair.phone-trio { --trio-w: clamp(120px, 39vw, 190px); }
+    .phone-pair.phone-trio figcaption { font-size: 14px; }
     .phone-pair figcaption { margin-top: 16px; font-size: 15px; }
   }
 </style>
@@ -468,8 +477,8 @@ full_bleed: true
     </div>
     <div class="hero-photo-text">
       <p class="hero-photo-eyebrow">Thrum</p>
-      <h1>Find a movie,<br />together.</h1>
-      <p class="hero-photo-desc">What should we watch tonight? Thrum is a movie-matching app for couples, families, and friends. Choose your streaming platforms, set your mood, swipe together, and Thrum tells you the moment everyone likes the same thing. The app can also be used solo.</p>
+      <h1>Find a movie to watch.<br />Alone or together.</h1>
+      <p class="hero-photo-desc">What should you watch tonight? Thrum is a free app that helps you find a movie or show to watch, on your own or with a partner, family, or friends. Choose your streaming platforms, set your mood, and swipe through only what you can actually watch. Build your own library and get daily picks, or add people and Thrum tells you the moment everyone likes the same thing.</p>
       <div class="cta-row">
         <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&itsct=apps_box_badge&mttnsubad=6795717175" aria-label="Download Thrum on the App Store">
           <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store" />
@@ -482,11 +491,45 @@ full_bleed: true
   </div>
 </section>
 
+<section class="section" style="padding-top: 56px;">
+  <div class="wrap" style="text-align:center;">
+    <p class="section-label">On your own</p>
+    <h2 class="section-title">You don't need anyone else to love Thrum.</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Thrum works the moment you install it. Pick your streaming services, set a mood, and swipe through only what you can actually watch. Everything you like, pass on, save for later, and watch builds into your own library, and Thrum uses it to suggest more.</p>
+    <div class="phone-pair phone-trio">
+      <figure class="phone-fig">
+        <div class="phone-frame">
+          <div class="phone-shell">
+            <img src="../assets/images/thrum-screen-library.jpg" alt="Screenshot of the Library on the Just for you list: tabs for Likes, Watched and Taste, a shortlist of five posters with a Pick a title link, and a grid of liked titles" width="720" height="1565" loading="lazy">
+          </div>
+        </div>
+        <figcaption>Manage your library</figcaption>
+      </figure>
+      <figure class="phone-fig">
+        <div class="phone-frame">
+          <div class="phone-shell tilt-right">
+            <img src="../assets/images/thrum-screen-discover.jpg" alt="Screenshot of Discover on the Just for you list: two big posters, each with a line such as Because you liked Insidious: The Last Key and It, and Like and Pass links" width="720" height="1565" loading="lazy">
+          </div>
+        </div>
+        <figcaption>Discover new movies and shows</figcaption>
+      </figure>
+      <figure class="phone-fig">
+        <div class="phone-frame">
+          <div class="phone-shell">
+            <img src="../assets/images/thrum-screen-popular.jpg" alt="Screenshot of Popular now: Movies, TV shows and Both tabs, a streaming service filter, and a grid of popular posters, with a Liked badge on the ones you already like" width="720" height="1565" loading="lazy">
+          </div>
+        </div>
+        <figcaption>Browse what's popular right now</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="section tone-b" style="padding-top: 56px;">
   <div class="wrap" style="text-align:center;">
-    <p class="section-label">Your People</p>
-    <h2 class="section-title">Partner. Family. Solo. Your call.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Pair up with a partner, build a family group, or swipe solo. Every group is completely independent, so switching from movie night with your partner to family night never mixes up your matches.</p>
+    <p class="section-label">Together, when you want</p>
+    <h2 class="section-title">Partner. Family. Friends. Add them any time.</h2>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Pair up with a partner, build a family group, or invite friends, and Thrum tells you the moment you all like the same title. Every group is completely independent, so movie night with your partner never mixes with family night, and your library stays yours.</p>
     <div class="phone-frame">
       <div class="phone-shell">
         <img src="../assets/images/thrum-screen-people.jpg" alt="Screenshot of the Your people screen: a Create a new group button, a Just for you card for solo swiping, and the groups Pierce and Denise, each in its own color" width="720" height="1565" loading="lazy">
@@ -498,32 +541,32 @@ full_bleed: true
 <section class="section">
   <div class="wrap">
     <p class="section-label">How it works</p>
-    <h2 class="section-title">Four taps to something you'll both actually watch</h2>
-    <p class="section-sub">After you and your friend install the app, one of you simply has to create a group in the app and send the other person the six-digit code. That's it. Start swiping on your own devices. Swipe right to like and left to pass. When you both like the same movie or TV show, the app will notify everyone in the group. A group can be 2-12 people.</p>
+    <h2 class="section-title">From open app to something to watch</h2>
+    <p class="section-sub">Thrum works as soon as you install it, with no one else involved. Pick your streaming services, set a mood, and start swiping. If you want company, add a friend or family group whenever you like: one of you creates a group and sends the other person a code, then you each swipe on your own devices. A group can be 2 to 12 people.</p>
     <div class="steps">
       <div class="step">
         <div class="step-num">01</div>
-        <span class="step-emoji">👋</span>
-        <h3>Friend</h3>
-        <p>Install, then send a friend your one-tap code — no account search, no contacts access, just a code.</p>
+        <span class="step-emoji">🎛️</span>
+        <h3>Pick</h3>
+        <p>Choose your streaming services and a mood. No subscriptions? One tap selects the free ones.</p>
       </div>
       <div class="step">
         <div class="step-num">02</div>
         <span class="step-emoji">👉</span>
         <h3>Swipe</h3>
-        <p>Like or pass on movies and shows, filtered to only what's actually on your streaming services.</p>
+        <p>Right to like, left to pass, down for maybe later. Only titles that are actually on your services.</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
-        <span class="step-emoji">🎉</span>
-        <h3>Match</h3>
-        <p>The moment everyone in your group likes the same title, Thrum tells you — no comparing notes required.</p>
+        <span class="step-emoji">📚</span>
+        <h3>Keep</h3>
+        <p>Your likes, passes, maybes, and watched titles build into your own library, and Thrum starts suggesting more.</p>
       </div>
       <div class="step">
         <div class="step-num">04</div>
-        <span class="step-emoji">🍿</span>
-        <h3>Watch</h3>
-        <p>Press play. Mark it watched together afterward and it's out of the deck for good.</p>
+        <span class="step-emoji">🤝</span>
+        <h3>Match (optional)</h3>
+        <p>Want company? Send a friend a one-tap code, with no account search and no contacts access. When you all like the same title, Thrum tells you.</p>
       </div>
     </div>
   </div>
@@ -537,19 +580,19 @@ full_bleed: true
     <div class="feature-list">
       <div class="feature">
         <h3><span class="ico">📺</span> Only what you can actually watch</h3>
-        <p>Pick your real streaming services and Thrum filters everything to just those streaming services you have access to. No subscriptions? One tap selects the free ones.</p>
+        <p>Pick your streaming services and Thrum shows only what you can watch on them. No subscriptions? One tap selects the free ones.</p>
       </div>
       <div class="feature">
         <h3><span class="ico">🎭</span> Set the mood in one tap</h3>
         <p>Quick-pick vibes for exactly the night you're having, a color wheel for painting your own, or filters by genre, decade, and origin.</p>
       </div>
       <div class="feature">
-        <h3><span class="ico">🙋</span> Works solo, too</h3>
-        <p>Waiting for a partner or friend to install the app? No problem: Swipe by yourself and build your own like, pass, and watched history. Everything works the same, with the exception of the matching mechanics.</p>
+        <h3><span class="ico">🔥</span> Popular now</h3>
+        <p>See what's popular right now on any streaming service, not only the ones you subscribe to. Browse movies, TV shows, or both, and spot the ones you've already liked.</p>
       </div>
       <div class="feature">
-        <h3><span class="ico">🎬</span> Can't agree? Decide Right Now</h3>
-        <p>If you still can't decide even after you've made multiple matches together, let the app pick something from your matches at random.</p>
+        <h3><span class="ico">🎬</span> Can't decide? Let the app pick</h3>
+        <p>Stuck between your favorites? Let the app pick one for you, whether you're on your own or have made multiple matches together.</p>
       </div>
     </div>
     <div class="phone-frame">
@@ -626,7 +669,7 @@ full_bleed: true
   <div class="wrap" style="text-align:center;">
     <p class="section-label">Decide Right Now</p>
     <h2 class="section-title">Can't agree? Let the app pick.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Tap Pick a title and let the app choose from your shortlist or from all your matches, things you've both already liked. The winner lands right at the top.</p>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Tap "Pick a title" and let the app choose from your shortlist or from all your matches, things you've both already liked. On your own, it picks from your shortlist or from everything you've liked. The winner lands right at the top.</p>
     <div class="phone-frame">
       <div class="phone-shell tilt-right">
         <video autoplay loop muted playsinline aria-label="Decide Right Now feature: shuffling through movie posters and landing on a pick, which then appears at the top of the Matches list">
@@ -641,7 +684,7 @@ full_bleed: true
   <div class="wrap" style="text-align:center;">
     <p class="section-label">Taste</p>
     <h2 class="section-title">The data behind your taste, finally.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">The Taste tab maps what you like by genre, and shows how your own taste shifts depending on who you're swiping with. Compare your solo likes with your likes in each group. Only you can see it. As you swipe and match, new match insights, shareable as a card, are delivered to your app weekly.</p>
+    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">The Taste tab maps what you like by genre, and shows how your own taste shifts depending on who you're swiping with. Compare your solo likes with your likes in each group, and let Discover turn your likes into daily picks. As you swipe and match, new match insights, shareable as a card, are delivered to your app weekly.</p>
     <div class="phone-pair">
       <figure class="phone-fig">
         <div class="phone-frame">
@@ -664,12 +707,12 @@ full_bleed: true
 </section>
 
 <div class="band">
-  <blockquote>"What should we watch?" used to be the whole evening. Now it's a swipe.</blockquote>
+  <blockquote>Deciding what to watch used to take the whole evening. Now it's a swipe.</blockquote>
 </div>
 
 <section class="final-cta">
   <h2 class="section-title" style="margin-bottom: 10px;">Download Thrum</h2>
-  <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center;">Thrum is live on the App Store and Google Play. Swipe through movies with the people you actually watch with.</p>
+  <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center;">Thrum is live on the App Store and Google Play. Swipe through movies on your own, or with the people you actually watch with.</p>
   <div class="cta-row">
     <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&itsct=apps_box_badge&mttnsubad=6795717175" style="display: inline-block;">
       <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store" style="width: 246px; height: 82px; vertical-align: middle; object-fit: contain;" />
@@ -693,7 +736,7 @@ full_bleed: true
       <p>Coded with Claude by Anthropic.</p>
       <p><a href="https://thrum-pearl.vercel.app/privacy.html">Privacy Policy</a> · <a href="https://thrum-pearl.vercel.app/accessibility.html">Accessibility</a></p>
       <p><a href="mailto:thrummoviefinder@gmail.com">thrummoviefinder@gmail.com</a></p>
-      <p>Last updated: November 1, 2026</p>
+      <p>Last updated: December 4, 2026</p>
     </div>
   </div>
 </footer>
