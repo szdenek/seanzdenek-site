@@ -161,6 +161,12 @@ full_bleed: true
     color: #fff;
     text-shadow: 0 2px 24px rgba(0,0,0,0.35);
   }
+  /* Wide screens: give the headline room for two lines ("Find a movie to watch." / "Alone or together.");
+     the paragraph and buttons stay at the narrower width. The column still shrinks on medium screens. */
+  @media (min-width: 761px) {
+    .hero-photo-text { max-width: 690px; }
+    .hero-photo-desc, .hero-photo-text .cta-row { max-width: 480px; }
+  }
   .hero-photo-desc {
     margin: 0;
     font-size: 21px;
@@ -541,7 +547,7 @@ full_bleed: true
 <section class="section">
   <div class="wrap">
     <p class="section-label">How it works</p>
-    <h2 class="section-title">From open app to something to watch</h2>
+    <h2 class="section-title">From first swipe to movie night</h2>
     <p class="section-sub">Thrum works as soon as you install it, with no one else involved. Pick your streaming services, set a mood, and start swiping. If you want company, add a friend or family group whenever you like: one of you creates a group and sends the other person a code, then you each swipe on your own devices. A group can be 2 to 12 people.</p>
     <div class="steps">
       <div class="step">
