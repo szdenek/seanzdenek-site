@@ -1,817 +1,154 @@
 ---
 layout: default
-title: "Thrum — Find a movie. Alone or together."
-description: "Thrum is a free app for finding a movie or show to watch: on your own, with a partner, or with family and friends. Swipe through what is on your streaming services, build your own library, or match."
+title: "Thrum — Find a movie to watch. Alone or together."
+description: "Thrum is a free app for deciding what to watch. Choose your streaming services, pick a mood, and swipe, on your own or with friends and family. No ads."
 image: /assets/images/thrum-og-image.png
 full_bleed: true
 ---
 <style>
-  :root {
-    --bg: #14181C;
-    --surface: #1B2126;
-    --surface-raised: #21272D;
-    --tone-c: #26201A;
-    --ink: #ECEAE2;
-    --ink-soft: #9BA39E;
-    --ink-faint: #878F88;
-    --amber: #F0A94E;
-    --amber-text: #F0A94E;
-    --amber-soft: rgba(240, 169, 78, 0.14);
-    --btn-primary-bg: #F5BD73;
-    --btn-secondary-bg: #6B4B26;
-    --green: #6FB07D;
-    --coral: #DB8467;
-    --line: rgba(236, 234, 226, 0.12);
-  }
-  :root[data-theme="light"] {
-    --bg: #F4F1EA;
-    --surface: #FFFFFF;
-    --surface-raised: #FBFAF7;
-    --tone-c: #F6E9D0;
-    --ink: #171B19;
-    --ink-soft: #545C58;
-    --ink-faint: #646B67;
-    --amber: #C77A1F;
-    --amber-text: #965C17;
-    --amber-soft: rgba(199, 122, 31, 0.10);
-    --btn-primary-bg: #DDA054;
-    --btn-secondary-bg: #F2D9AE;
-    --green: #3E8E5A;
-    --coral: #B2503A;
-    --line: rgba(23, 27, 25, 0.10);
-  }
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #F4F1EA;
-      --surface: #FFFFFF;
-      --surface-raised: #FBFAF7;
-      --tone-c: #F6E9D0;
-      --ink: #171B19;
-      --ink-soft: #545C58;
-      --ink-faint: #646B67;
-      --amber: #C77A1F;
-      --amber-text: #965C17;
-      --btn-primary-bg: #DDA054;
-      --btn-secondary-bg: #F2D9AE;
-      --amber-soft: rgba(199, 122, 31, 0.10);
-      --green: #3E8E5A;
-      --coral: #B2503A;
-      --line: rgba(23, 27, 25, 0.10);
-    }
-  }
+  .tn { --ink:#111; --ink-soft:#595959; --link:#1a5fb4; font-size:18.4px; line-height:1.6; color:var(--ink); }
+  .tn a { color:var(--link); }
+  .tn-wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  .tn-text { max-width: 680px; }
+  .tn p { margin: 0 0 1em; }
+  .tn h2 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.01em; }
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  h1, h2, h3, .serif {
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  a { color: var(--amber-text); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .tn-hero { background:#1a1a1a; color:#fff; padding: 56px 0 60px; }
+  .tn-hero .tn-wrap { display:flex; gap:56px; align-items:center; }
+  .tn-hero-text { flex:1 1 auto; max-width: 540px; }
+  .tn-hero h1 { font-size: 44.8px; line-height:1.1; font-weight:700; letter-spacing:-0.02em; margin:0 0 6px; color:#fff; }
+  .tn-tagline { font-size: 20px; color:#80b8ff; margin: 0 0 24px; }
+  .tn-hero p { color:#ddd; }
+  .tn-film { flex:0 0 270px; }
+  .tn-film video { display:block; width:270px; aspect-ratio: 1080 / 1920; border-radius: 14px; background:#000; }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative;
-    background: var(--bg);
-    padding: 48px 28px 100px;
-    text-align: center;
-    overflow: hidden;
-  }
-  /* ---------- Hero: full-bleed photo ---------- */
-  .hero-photo {
-    position: relative;
-    height: 92vh;
-    min-height: 640px;
-    max-height: 860px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-  }
-  .hero-photo-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 60% 45%;
-  }
-  .hero-photo-scrim {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(10,10,10,0.60) 0%, rgba(10,10,10,0) 20%, rgba(10,10,10,0) 62%, rgba(10,10,10,0.35) 100%),
-      linear-gradient(90deg, rgba(10,10,10,0.10) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0.05) 52%, rgba(10,10,10,0.75) 100%);
-  }
-  .hero-photo-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-  }
-  /* The promo video is a finished 9:16 film (captions, phone and end card are all in the picture),
-     so it is shown as a plain rounded card, not inside a drawn phone. */
-  .hero-photo-media {
-    flex-shrink: 0;
-    width: clamp(230px, 28vw, 370px);
-  }
-  .hero-photo-phone {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    border-radius: 22px;
-    background: #14181C;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-    overflow: hidden;
-  }
-  .hero-photo-phone img, .hero-photo-phone video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* The film plays by itself, without sound. Clicking it pauses and plays; a small speaker button in the
-     corner turns the sound on. The click target is a real (transparent) button laid over the film, so it
-     works with the keyboard and a screen reader too. */
-  .hero-video-toggle {
-    position: absolute; inset: 0; z-index: 1;
-    width: 100%; height: 100%;
-    padding: 0; margin: 0; border: 0; border-radius: inherit;
-    background: transparent; cursor: pointer;
-  }
-  .hero-video-toggle:focus-visible { outline: 3px solid #F0A94E; outline-offset: -3px; }
-  .hero-paused-badge {
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    display: grid; place-items: center;
-    opacity: 0; transition: opacity 0.15s;
-  }
-  .hero-paused-badge span {
-    width: 64px; height: 64px; border-radius: 50%;
-    display: grid; place-items: center;
-    color: #fff; background: rgba(20, 22, 24, 0.62);
-    border: 2px solid rgba(255, 255, 255, 0.75);
-  }
-  .hero-paused-badge svg { width: 28px; height: 28px; margin-left: 3px; }
-  .hero-photo-phone.is-paused .hero-paused-badge { opacity: 1; }
-  .hero-sound-btn {
-    position: absolute; top: 10px; right: 10px; z-index: 2;
-    width: 36px; height: 36px; padding: 0;
-    display: grid; place-items: center;
-    color: #fff; background: rgba(20, 22, 24, 0.62);
-    border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 50%;
-    cursor: pointer; backdrop-filter: blur(6px);
-  }
-  .hero-sound-btn:hover { background: rgba(20, 22, 24, 0.85); border-color: rgba(255, 255, 255, 0.75); }
-  .hero-sound-btn:focus-visible { outline: 3px solid #F0A94E; outline-offset: 2px; }
-  .hero-sound-btn svg { width: 19px; height: 19px; }
-  .hero-photo-text {
-    max-width: 480px;
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-  .hero-photo-eyebrow {
-    margin: 0 0 -2px;
-    font-family: "Big Caslon", "Baskerville", "Hoefler Text", Georgia, serif;
-    font-size: 58px;
-    font-weight: 600;
-    color: #F0A94E;
-    letter-spacing: 0.04em;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.75), 0 4px 20px rgba(0,0,0,0.55);
-  }
-  .hero-photo-text h1 {
-    margin: 0;
-    font-size: clamp(34px, 4.2vw, 52px);
-    line-height: 1.08;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 2px 24px rgba(0,0,0,0.35);
-  }
-  /* Wide screens: give the headline room for two lines ("Find a movie to watch." / "Alone or together.");
-     the paragraph and buttons stay at the narrower width. The column still shrinks on medium screens. */
-  @media (min-width: 761px) {
-    .hero-photo-text { max-width: 690px; }
-    .hero-photo-desc, .hero-photo-text .cta-row { max-width: 480px; }
-  }
-  .hero-photo-desc {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #ECEAE2;
-    text-shadow: 0 1px 12px rgba(0,0,0,0.4);
-    background: rgba(20, 22, 24, 0.55);
-    padding: 14px 18px;
-    border-radius: 12px;
-  }
-  .cta-row {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .cta-row img { height: 50px; width: auto; display: block; }
-  .cta-row a { display: inline-block; transition: transform 0.15s ease, opacity 0.15s ease; }
-  .cta-row a:hover { transform: translateY(-2px); opacity: 0.92; }
-  /* Match Apple's badge height beside it (hero: 50px, final CTA: 82px). */
-  .cta-row img.gplay-badge { height: 50px; }
-  .cta-row img.gplay-badge.gplay-badge-lg { height: 82px; }
+  .tn-badges { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top: 24px; }
+  .tn-badges a { display:inline-block; }
+  .tn-badges img { height:50px; width:auto; display:block; }
 
-  /* ---------- How it works ---------- */
-  .section { padding: 84px 28px; }
-  .section-label {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--amber-text);
-    margin: 0 0 12px;
-  }
-  .section-title { font-size: clamp(26px, 4vw, 36px); margin: 0 0 14px; }
-  .section-sub { color: var(--ink-soft); max-width: 560px; font-size: 20px; margin: 0 0 48px; }
+  .tn-sec { padding: 56px 0; }
+  .tn-a { background:#f5f3ef; }
+  .tn-b { background:#fff; }
+  .tn-c { background:#fdf1e4; }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-  .step {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 28px 24px;
-  }
-  .step-num {
-    font-family: "Iowan Old Style", Georgia, serif;
-    font-size: 14px;
-    color: var(--ink-faint);
-    margin-bottom: 10px;
-  }
-  .step-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
-  .step h3 { font-size: 19px; margin: 0 0 8px; }
-  .step p { color: var(--ink-soft); font-size: 20px; margin: 0; }
-  .iphone-note {
-    margin-top: 40px;
-    padding-top: 32px;
-    border-top: 1px solid var(--line);
-  }
-  .step-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .step-link:hover { transform: translateY(-2px); border-color: var(--amber); }
-  .step-link .step-arrow {
-    display: inline-block;
-    margin-top: 14px;
-    font-weight: 700;
-    color: var(--amber-text);
-    font-size: 15px;
-  }
-  .steps-3 { grid-template-columns: repeat(3, 1fr); }
+  .tn-shots { display:flex; gap:28px; margin-top: 32px; flex-wrap:wrap; }
+  .tn-shots figure { margin:0; width:210px; }
+  .tn-shots img { display:block; width:100%; height:auto; border-radius:20px; border:1px solid rgba(0,0,0,.18); }
+  .tn-shots figcaption { margin-top:10px; font-size:15px; line-height:1.4; color:var(--ink-soft); }
+  .tn-shots.wide figure { width:210px; }
+  .tn-shots .tn-cap-long { width: 250px; }
 
-  /* ---------- Features ---------- */
-  .features {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: center;
-  }
-  .feature-list { display: flex; flex-direction: column; gap: 30px; }
-  /* Same two-column layout as .features, reused for Quick Picks: chip
-     cloud/animation on the left, screenshot on the right. */
-  .quick-picks-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: start;
-  }
-  .feature h3 { font-size: 19px; margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
-  .feature h3 .ico { font-size: 20px; }
-  .feature p { color: var(--ink-soft); font-size: 20px; margin: 0; }
+  .tn dl { margin: 0; }
+  .tn dt { font-weight:700; margin-top: 18px; }
+  .tn dd { margin: 2px 0 0; }
 
-  .phone-frame {
-    position: relative;
-    margin: 0 auto;
-    width: clamp(240px, 32vw, 380px);
-    max-width: 100%;
-  }
-  .phone-frame::before {
-    content: "";
-    position: absolute;
-    inset: -45px;
-    background: radial-gradient(circle, var(--amber-soft) 0%, transparent 70%);
-    z-index: 0;
-  }
-  .phone-shell {
-    position: relative;
-    z-index: 1;
-    border-radius: 34px;
-    border: 6px solid var(--surface-raised);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.35);
-    overflow: hidden;
-    transform: rotate(-2deg);
-    background: var(--surface);
-  }
-  .phone-shell.tilt-right {
-    transform: rotate(2deg);
-  }
-  .phone-shell img { display: block; width: 100%; }
-  .phone-shell video { display: block; width: 100%; }
-
-  /* ---------- Vibes chip cloud ---------- */
-  .chip-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: flex-start;
-  }
-  .chip {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    padding: 12px 20px;
-    border-radius: 999px;
-    font-size: 16px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .chip b { font-weight: inherit; color: inherit; }
-
-  /* Auto-cycling "tap" demo: five chips take turns looking selected */
-  .chip-cycle {
-    background: var(--surface);
-    border-color: var(--line);
-    color: var(--ink);
-    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-  }
-  .chip-cycle-1 { animation: chipCycle1 9s ease-in-out infinite; }
-  .chip-cycle-2 { animation: chipCycle2 9s ease-in-out infinite; }
-  .chip-cycle-3 { animation: chipCycle3 9s ease-in-out infinite; }
-  .chip-cycle-4 { animation: chipCycle4 9s ease-in-out infinite; }
-  .chip-cycle-5 { animation: chipCycle5 9s ease-in-out infinite; }
-  @keyframes chipCycle1 {
-    0%, 1.6% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    4.8%, 15.2% { background: var(--amber); border-color: var(--amber); color: #171B19; }
-    18.4%, 100% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  }
-  @keyframes chipCycle2 {
-    0%, 21.6% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    24.8%, 35.2% { background: var(--amber); border-color: var(--amber); color: #171B19; }
-    38.4%, 100% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  }
-  @keyframes chipCycle3 {
-    0%, 41.6% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    44.8%, 55.2% { background: var(--amber); border-color: var(--amber); color: #171B19; }
-    58.4%, 100% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  }
-  @keyframes chipCycle4 {
-    0%, 61.6% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    64.8%, 75.2% { background: var(--amber); border-color: var(--amber); color: #171B19; }
-    78.4%, 100% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  }
-  @keyframes chipCycle5 {
-    0%, 81.6% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-    84.8%, 95.2% { background: var(--amber); border-color: var(--amber); color: #171B19; }
-    98.4%, 100% { background: var(--surface); border-color: var(--line); color: var(--ink); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .chip-cycle-1, .chip-cycle-2, .chip-cycle-3, .chip-cycle-4, .chip-cycle-5 { animation: none; }
-  }
-
-  /* Alternating section backgrounds — same treatment the quote band below
-     already used (surface + top border), just extended to give each
-     section clearer visual separation without introducing new colors. */
-  .tone-b { background: var(--surface); border-top: 1px solid var(--line); }
-  .tone-c { background: var(--tone-c); border-top: 1px solid var(--line); }
-
-  /* ---------- Quote / positioning band ---------- */
-  .band {
-    /* A warm amber-tinted wash (blended live with the page background, so
-       it adapts to either theme without needing separate light/dark
-       values) -- distinct from the plain surface tone used elsewhere,
-       befitting a pull-quote moment. Verified against --ink: comfortably
-       passes WCAG AA (11:1+ dark, 13:1+ light) at this blend ratio. */
-    background: color-mix(in srgb, var(--amber) 20%, var(--bg));
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 72px 28px;
-    text-align: center;
-  }
-  .band blockquote {
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-size: clamp(22px, 3.4vw, 30px);
-    max-width: 720px;
-    margin: 0 auto;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-
-  /* ---------- Final CTA ---------- */
-  .final-cta { text-align: center; padding: 100px 28px 110px; }
-  .final-cta .cta-row { justify-content: center; }
-
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 32px 28px 48px;
-    text-align: center;
-  }
-  footer p { font-size: 15px; color: var(--ink-faint); margin: 4px 0; }
-  footer a { color: var(--ink-faint); }
-  .footer-cols {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-  }
-  .footer-col { flex: 1; min-width: 320px; text-align: left; }
-  .footer-col-credits { text-align: right; }
-  .tmdb-logo {
-    width: 170px;
-    height: auto;
-    margin: 0 0 12px;
-    display: block;
-  }
-  .footer-col-credits .tmdb-logo { margin: 0 0 10px auto; }
-  .footer-col p { max-width: 480px; }
-  .footer-col-credits p { margin-left: auto; }
+  .tn footer { border-top: 1px solid rgba(0,0,0,.12); padding: 32px 24px 48px; text-align:left; background:#fff; }
+  .tn footer p { font-size: 15px; color:#595959; margin: 4px 0; }
+  .tn footer a { color:#595959; }
+  .tn .footer-cols { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; max-width:920px; margin:0 auto; flex-wrap:wrap; }
+  .tn .footer-col { flex:1; min-width:300px; }
+  .tn .footer-col-credits { text-align:right; }
+  .tn .tmdb-logo { width:170px; height:auto; margin:0 0 12px; display:block; }
+  .tn .footer-col p { max-width:480px; }
+  .tn .footer-col-credits p { margin-left:auto; }
 
   @media (max-width: 760px) {
-    .hero-photo { height: auto; min-height: 100svh; max-height: none; padding: 96px 0 48px; align-items: flex-start; }
-    .hero-photo-content { flex-direction: column; align-items: center; text-align: center; padding: 0 24px; gap: 28px; } /* video first, then the text */
-    .hero-photo-media { width: min(66vw, 270px); }
-    .hero-photo-text { max-width: 100%; align-items: center; }
-    .hero-photo-desc { text-align: center; }
-    .cta-row { justify-content: center; }
-    .steps { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; }
-    .quick-picks-grid { grid-template-columns: 1fr; }
-    .phone-frame { order: -1; margin-bottom: 8px; }
-    .chip-cloud { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .chip { padding: 8px 14px; font-size: 14px; text-align: center; white-space: normal; }
-    .footer-cols { flex-direction: column; align-items: center; gap: 28px; text-align: center; }
-    .footer-col, .footer-col-credits { text-align: center; }
-    .tmdb-logo, .footer-col-credits .tmdb-logo { margin: 0 auto 10px; }
-    .footer-col p, .footer-col-credits p { max-width: 340px; margin-left: auto; margin-right: auto; }
-  }
-
-  .wide-scroll { overflow-x: auto; }
-
-  /* The screenshots carry width and height attributes (so the page does not jump while they load); keep their shape. */
-  .phone-shell img { height: auto; }
-
-  /* Quick picks: the two phones get the wider column and the chips a narrower one with slightly smaller pills. */
-  @media (min-width: 761px) {
-    .quick-picks-grid { grid-template-columns: 0.8fr 1.2fr; gap: 40px; }
-    .quick-picks-grid .chip-cloud { gap: 8px; }
-    .quick-picks-grid .chip { padding: 8px 15px; font-size: 14px; }
-    .quick-picks-grid .phone-pair { gap: clamp(18px, 3vw, 40px); }
-    .quick-picks-grid .phone-pair .phone-frame { width: clamp(170px, 20vw, 270px); }
-  }
-
-  /* Two phones side by side (the Taste section). */
-  .phone-pair { display: flex; justify-content: center; align-items: flex-start; gap: clamp(28px, 6vw, 80px); margin-top: 8px; }
-  .phone-pair .phone-fig { margin: 0; text-align: center; }
-  /* Three phones in a row (On your own). They wrap to two and one on a narrow screen. */
-  .phone-pair.phone-trio { flex-wrap: wrap; gap: clamp(20px, 3vw, 44px); }
-  .phone-pair.phone-trio { --trio-w: clamp(150px, 22vw, 270px); }
-  .phone-pair.phone-trio .phone-fig { width: var(--trio-w); }
-  .phone-pair.phone-trio .phone-frame { width: var(--trio-w); }
-  .phone-pair.phone-trio figcaption { font-size: 16px; }
-  .phone-pair .phone-frame { width: clamp(150px, 24vw, 300px); }
-  .phone-pair figcaption { margin-top: 22px; color: var(--ink-soft); font-size: 17px; }
-  @media (max-width: 760px) {
-    /* The page's side padding is wide on a phone, so the pair reaches into it. */
-    .phone-pair { gap: 16px; margin: 8px -44px 0; }
-    .quick-picks-grid .phone-pair { order: -1; gap: 16px; }
-    .quick-picks-grid .phone-pair .phone-frame { width: clamp(120px, 37vw, 190px); }
-    .phone-pair .phone-frame { width: clamp(120px, 37vw, 190px); }
-    .phone-pair.phone-trio { margin: 8px -36px 0; gap: 16px; }
-    .phone-pair.phone-trio { --trio-w: clamp(120px, 39vw, 190px); }
-    .phone-pair.phone-trio figcaption { font-size: 14px; }
-    .phone-pair figcaption { margin-top: 16px; font-size: 15px; }
+    .tn { font-size:17px; }
+    .tn-hero { padding: 36px 0 44px; }
+    .tn-hero .tn-wrap { flex-direction:column-reverse; align-items:flex-start; gap:28px; }
+    .tn-hero h1 { font-size: 38px; }
+    .tn-film, .tn-film video { flex-basis:auto; width:min(270px, 100%); }
+    .tn-sec { padding: 40px 0; }
+    .tn-shots { gap:20px; }
+    .tn-shots figure, .tn-shots .tn-cap-long { width: calc(50% - 10px); }
+    .tn .footer-col-credits { text-align:left; }
+    .tn .footer-col-credits p { margin-left:0; }
   }
 </style>
 
-<section class="hero-photo">
-  <img class="hero-photo-bg" src="../assets/images/thrum-hero-couple.jpg" alt="A couple relaxing together on a couch, sharing coffee and looking out at the city from their balcony" />
-  <div class="hero-photo-scrim"></div>
-  <div class="hero-photo-content">
-    <div class="hero-photo-media">
-      <div class="hero-photo-phone" id="hero-phone">
-        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="../assets/images/thrum-promo-poster-web.jpg" onloadedmetadata="this.play().catch(function(){})" aria-label="Short film about Thrum: pick your streaming services and your mood, swipe on movies, see your taste and picks, invite a friend, get an It's a match banner, and see all your matches in one place. It plays without sound unless you turn it on.">
-          <source src="../assets/images/thrum-promo-v14-web.mp4" type="video/mp4">
-        </video>
-        <button type="button" id="hero-toggle" class="hero-video-toggle" aria-label="Pause the film"></button>
-        <div class="hero-paused-badge" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-        <button type="button" id="hero-sound" class="hero-sound-btn" aria-label="Turn sound on" title="Turn sound on">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="hero-sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" style="display:none"/><path id="hero-sound-x" d="m16 9 5 6m0-6-5 6"/></svg>
-        </button>
+<div class="tn">
+
+<section class="tn-hero">
+  <div class="tn-wrap">
+    <div class="tn-hero-text">
+      <h1>Thrum</h1>
+      <p class="tn-tagline">Find a movie to watch. Alone or together.</p>
+      <p>Thrum is a free app for helping people decide what to watch. You choose the streaming services to search, pick a mood, and the app shows you movies and shows on those services. Thrum is inspired by other Tinder-style apps: swipe right on a movie to like it, left to pass, and down for maybe later. There are no ads and no premium tier.</p>
+      <div class="tn-badges">
+        <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6795717175" aria-label="Download Thrum on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.thrummoviefinder.thrum" aria-label="Get Thrum on Google Play"><img src="../assets/images/google-play-badge.png" alt="Get it on Google Play"></a>
       </div>
     </div>
-    <div class="hero-photo-text">
-      <p class="hero-photo-eyebrow">Thrum</p>
-      <h1>Find a movie to watch.<br />Alone or together.</h1>
-      <p class="hero-photo-desc">What should you watch tonight? Thrum is a free app that helps you find a movie or show to watch, on your own or with a partner, family, or friends. Choose your streaming platforms, set your mood, and swipe through only titles you can stream. Build your own library and get daily picks, or add people and Thrum tells you the moment everyone likes the same thing.</p>
-      <div class="cta-row">
-        <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&itsct=apps_box_badge&mttnsubad=6795717175" aria-label="Download Thrum on the App Store">
-          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store" />
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.thrummoviefinder.thrum" aria-label="Get Thrum on Google Play">
-          <img src="../assets/images/google-play-badge.png" alt="Get it on Google Play" class="gplay-badge" />
-        </a>
-      </div>
+    <div class="tn-film">
+      <video controls playsinline preload="metadata" poster="../assets/images/thrum-promo-poster-web.jpg" aria-label="Short film about Thrum: pick your streaming services and your mood, swipe on movies, see your taste and picks, invite a friend, get an It's a match banner, and see all your matches in one place. It has music and on-screen captions, and no spoken words.">
+        <source src="../assets/images/thrum-promo-v14-web.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
 
-<script>
-(function () {
-  var v = document.getElementById('hero-video');
-  var box = document.getElementById('hero-phone');
-  var toggle = document.getElementById('hero-toggle');
-  var sound = document.getElementById('hero-sound');
-  if (!v || !box || !toggle || !sound) return;
-  var waves = document.getElementById('hero-sound-waves');
-  var x = document.getElementById('hero-sound-x');
-
-  function showSound() {
-    var on = !v.muted;
-    var label = on ? 'Turn sound off' : 'Turn sound on';
-    sound.setAttribute('aria-label', label);
-    sound.setAttribute('title', label);
-    waves.style.display = on ? '' : 'none';
-    x.style.display = on ? 'none' : '';
-  }
-  function showPause() {
-    toggle.setAttribute('aria-label', v.paused ? 'Play the film' : 'Pause the film');
-    box.classList.toggle('is-paused', v.paused);
-  }
-  toggle.addEventListener('click', function () {
-    if (v.paused) v.play().catch(function () {}); else v.pause();
-  });
-  sound.addEventListener('click', function () {
-    v.muted = !v.muted;
-    // Turning the sound on while paused should also play, or nothing seems to happen.
-    if (!v.muted && v.paused) v.play().catch(function () {});
-    showSound();
-  });
-  v.addEventListener('play', showPause);
-  v.addEventListener('pause', showPause);
-  v.addEventListener('volumechange', showSound);
-  // People who ask their device for less motion get a still picture and press play themselves.
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay');
-    v.pause();
-  }
-  showSound();
-  showPause();
-})();
-</script>
-
-<section class="section" style="padding-top: 56px;">
-  <div class="wrap" style="text-align:center;">
-    <p class="section-label">On your own</p>
-    <h2 class="section-title">Every swipe builds your library.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Pick your streaming services, set a mood, and swipe through only titles you can stream. Everything you like, pass on, save for later, and watch builds into your own library, and Thrum uses it to suggest more.</p>
-    <div class="phone-pair phone-trio">
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell">
-            <img src="../assets/images/thrum-screen-library.jpg" alt="Screenshot of the Library on the Just for you list: tabs for Likes, Watched and Taste, a shortlist of five posters with a Pick a title link, and a grid of liked titles" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Manage your library</figcaption>
-      </figure>
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell tilt-right">
-            <img src="../assets/images/thrum-screen-discover.jpg" alt="Screenshot of Discover on the Just for you list: two big posters, each with a line such as Because you liked Insidious: The Last Key and It, and Like and Pass links" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Discover new movies and shows</figcaption>
-      </figure>
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell">
-            <img src="../assets/images/thrum-screen-popular.jpg" alt="Screenshot of Popular now: Movies, TV shows and Both tabs, a streaming service filter, and a grid of popular posters, with a Liked badge on the ones you already like" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Browse what's popular right now</figcaption>
-      </figure>
+<section class="tn-sec tn-a">
+  <div class="tn-wrap">
+    <div class="tn-text">
+      <h2>On your own</h2>
+      <p>As you swipe, your likes, passes, and maybes are added to a growing library, and the app starts suggesting more movies based on what you like.</p>
+    </div>
+    <div class="tn-shots">
+      <figure><img src="../assets/images/thrum-screen-platforms.jpg" alt="The streaming services screen, with Netflix, Disney Plus, Max and Hulu selected" width="720" height="1565" loading="lazy"><figcaption>Choosing services.</figcaption></figure>
+      <figure><img src="../assets/images/thrum-screen-mood-quick.jpg" alt="The quick picks screen, with a list of moods such as First Date and Zone Out" width="720" height="1565" loading="lazy"><figcaption>Picking a mood.</figcaption></figure>
+      <figure><img src="../assets/images/thrum-screen-library.jpg" alt="The Library: a shortlist of five posters with a Pick a title link, and a grid of liked titles" width="720" height="1565" loading="lazy"><figcaption>Your library.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section tone-b" style="padding-top: 56px;">
-  <div class="wrap" style="text-align:center;">
-    <p class="section-label">Together, when you want</p>
-    <h2 class="section-title">Partner. Family. Friends. Add them any time.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Pair up with a partner, build a family group, or invite friends, and Thrum tells you the moment you all like the same title. Every group is completely independent, so movie night with your partner never mixes with family night, and your library stays yours.</p>
-    <div class="phone-frame">
-      <div class="phone-shell">
-        <img src="../assets/images/thrum-screen-people.jpg" alt="Screenshot of the Your people screen: a Create a new group button, a Just for you card for solo swiping, and the groups Pierce and Denise, each in its own color" width="720" height="1565" loading="lazy">
-      </div>
+<section class="tn-sec tn-b">
+  <div class="tn-wrap">
+    <div class="tn-text">
+      <h2>With other people</h2>
+      <p>To make a group, send a friend or family member an 8-character join code. You each swipe on your own device, and the app tells you the moment you all like the same title.</p>
+      <p>You can make as many groups as you want, with up to 12 people in each. Every group is independent, with its own library and matches. Switch between groups from the Menu, or leave one any time. Thrum never accesses your contacts.</p>
+    </div>
+    <div class="tn-shots">
+      <figure><img src="../assets/images/thrum-screen-people.jpg" alt="The Menu, with Your people: a Just for you list and groups with a partner and a friend, each with a Leave group link" width="720" height="1565" loading="lazy"><figcaption>Your groups.</figcaption></figure>
+      <figure class="tn-cap-long"><img src="../assets/images/thrum-screen-matches.jpg" alt="The Matches page, showing titles you and your group have all liked" width="720" height="1565" loading="lazy"><figcaption>Matches. You can leave a note on one, and the app can pick for you when you can't decide.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <p class="section-label">How it works</p>
-    <h2 class="section-title">From first swipe to movie night.</h2>
-    <p class="section-sub">Pick your streaming services, set a mood, and start swiping. If you want company, add a friend or family group whenever you like: one of you creates a group and sends the other person a code, then you each swipe on your own devices. A group can be 2 to 12 people.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <span class="step-emoji">🎛️</span>
-        <h3>Pick</h3>
-        <p>Choose your streaming services and a mood. No subscriptions? One tap selects the free ones.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <span class="step-emoji">👉</span>
-        <h3>Swipe</h3>
-        <p>Right to like, left to pass, down for maybe later. Only titles that are actually on your services.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <span class="step-emoji">📚</span>
-        <h3>Keep</h3>
-        <p>Your likes, passes, maybes, and watched titles build into your own library, and Thrum starts suggesting more.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <span class="step-emoji">🤝</span>
-        <h3>Match (optional)</h3>
-        <p>Want company? Send a friend a one-tap code, with no account search and no contacts access. When you all like the same title, Thrum tells you.</p>
-      </div>
+<section class="tn-sec tn-a">
+  <div class="tn-wrap">
+    <div class="tn-text">
+      <h2>Other things it does</h2>
+      <dl>
+        <dt>Moods</dt>
+        <dd>Instead of setting filters, tap a quick pick like First Date, Zone Out, Garbage Night or Scare Fest. Or paint your own mood on a color wheel.</dd>
+        <dt>Can't decide?</dt>
+        <dd>Pin up to five favorites to a shortlist. Then vote together, or let the app choose for you.</dd>
+        <dt>Taste</dt>
+        <dd>A map of what you like, by genre. You can compare your own likes with what you like in each group, and see how they differ.</dd>
+        <dt>Popular now</dt>
+        <dd>See what's popular on any streaming service, including ones you don't subscribe to.</dd>
+      </dl>
+    </div>
+    <div class="tn-shots">
+      <figure><img src="../assets/images/thrum-screen-mood-paint.jpg" alt="The color wheel for painting your own mood" width="720" height="1565" loading="lazy"><figcaption>Painting a mood.</figcaption></figure>
+      <figure><img src="../assets/images/thrum-screen-taste-map.jpg" alt="The Taste tab: a map of liked titles by genre" width="720" height="1565" loading="lazy"><figcaption>Taste.</figcaption></figure>
+      <figure><img src="../assets/images/thrum-screen-popular.jpg" alt="Popular now: movies and TV shows, with a streaming service filter" width="720" height="1565" loading="lazy"><figcaption>Popular now.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section tone-b" style="padding-top: 56px;">
-  <div class="wrap">
-    <p class="section-label">Features</p>
-    <h2 class="section-title">Made for real nights, not ideal ones.</h2>
-    <div class="features">
-    <div class="feature-list">
-      <div class="feature">
-        <h3><span class="ico">📺</span> Only titles you can stream</h3>
-        <p>Pick your streaming services, and Thrum shows only what's on them. No subscriptions? One tap selects the free ones.</p>
-      </div>
-      <div class="feature">
-        <h3><span class="ico">🎭</span> Set the mood in one tap</h3>
-        <p>Quick-pick vibes for exactly the night you're having, a color wheel for painting your own, or filters by genre, decade, and origin.</p>
-      </div>
-      <div class="feature">
-        <h3><span class="ico">🔥</span> Popular now</h3>
-        <p>See what's popular right now on any streaming service, not only the ones you subscribe to. Browse movies, TV shows, or both, and spot the ones you've already liked.</p>
-      </div>
-      <div class="feature">
-        <h3><span class="ico">🎬</span> Can't decide? Let the app pick</h3>
-        <p>Stuck between your favorites? Let the app pick one for you, whether you're on your own or have made multiple matches together.</p>
+<section class="tn-sec tn-c">
+  <div class="tn-wrap">
+    <div class="tn-text">
+      <h2>Why I made it</h2>
+      <p>I wanted to solve a problem in my own family: We regularly spent more time choosing what to watch than watching. We also had trouble remembering what we said we were planning to watch and which service&mdash;Netflix, Hulu, Apple TV, etc.&mdash;was streaming it. Thrum makes it easy to keep track of what you want to watch on your own and with others.</p>
+      <p>My other reason for creating Thrum: I wanted to learn more about vibe coding and app development with a real project that mattered to me. I built it with Claude.</p>
+      <div class="tn-badges">
+        <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6795717175" aria-label="Download Thrum on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.thrummoviefinder.thrum" aria-label="Get Thrum on Google Play"><img src="../assets/images/google-play-badge.png" alt="Get it on Google Play"></a>
       </div>
     </div>
-    <div class="phone-frame">
-      <div class="phone-shell tilt-right">
-        <img src="../assets/images/thrum-screen-platforms.jpg" alt="Screenshot of the streaming services picker with Netflix, Disney Plus, HBO Max, and Hulu selected, a shortcut for people with no subscriptions to pick the free services, and a Done button showing 15 selected" width="720" height="1565" loading="lazy">
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="section tone-c" style="padding-top: 56px;">
-  <div class="wrap">
-    <p class="section-label">Quick picks</p>
-    <h2 class="section-title">A mood for every night.</h2>
-    <p class="section-sub">Tap a quick pick and the filters fill in for you. Or paint your own mood: drag one or two dots around a color wheel, then fine-tune by genre, decade, and origin. Seasonal picks like Halloween and Foodie Night switch on by themselves, and partners can share moods with a tap too.</p>
-    <div class="quick-picks-grid">
-    <div class="chip-cloud">
-      <span class="chip chip-cycle chip-cycle-1">💕 First Date</span>
-      <span class="chip">😌 Zone Out</span>
-      <span class="chip">⏱️ Quick &amp; Safe</span>
-      <span class="chip chip-cycle chip-cycle-2">👨‍👩‍👧 Family Night</span>
-      <span class="chip">⭐ Acclaimed</span>
-      <span class="chip">🗑️ Garbage Night</span>
-      <span class="chip"><b>⚖️ Best or Worst</b></span>
-      <span class="chip"><b>👻 Scare Fest</b></span>
-      <span class="chip"><b>🚀 Future Fun</b></span>
-      <span class="chip">🇰🇷 K-Drama</span>
-      <span class="chip">🇯🇵 J-Drama</span>
-      <span class="chip chip-cycle chip-cycle-3">🎌 Anime</span>
-      <span class="chip">💃 Bollywood</span>
-      <span class="chip chip-cycle chip-cycle-4">🇬🇧 British Telly</span>
-      <span class="chip">🌶️ Telenovela</span>
-      <span class="chip chip-cycle chip-cycle-5">🎥 Documentary</span>
-      <span class="chip">🕵️ Mystery</span>
-      <span class="chip">📺 Reality TV</span>
-    </div>
-    <div class="phone-pair">
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell">
-            <img src="../assets/images/thrum-screen-mood-quick.jpg" alt="Screenshot of the Quick picks view of the mood screen: the seasonal Halloween pick marked Limited Time, then First Date, Zone Out and Quick &amp; Safe, with a link to all 19 quick picks, above a Start swiping button" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Quick picks</figcaption>
-      </figure>
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell tilt-right">
-            <img src="../assets/images/thrum-screen-mood-paint.jpg" alt="Screenshot of the Paint it view of the mood screen: a color wheel with two draggable dots for mixing a mood, above a Start swiping button, with your current mood and a partner's mood shown at the top" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Paint it</figcaption>
-      </figure>
-    </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top: 56px;">
-  <div class="wrap" style="text-align:center;">
-    <p class="section-label">Real talk</p>
-    <h2 class="section-title">Manage your matches.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Every match lands on your Matches page, where you can leave notes and react with emojis. Pin up to five favorites to a shared shortlist, then pick a title: vote together, or let the app choose from your shortlist or from everything you've matched. After you've watched something together, move it to "watched together" and say whether it was worth it.</p>
-    <div class="phone-frame">
-      <div class="phone-shell">
-        <img src="../assets/images/thrum-screen-matches.jpg" alt="Screenshot of the Matches page: a shared shortlist of three posters with Pick a title and Last picks links, a match insights line, and a grid of matched titles with streaming service badges" width="720" height="1565" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section tone-b" style="padding-top: 56px;">
-  <div class="wrap" style="text-align:center;">
-    <p class="section-label">Decide Right Now</p>
-    <h2 class="section-title">Can't agree? Let the app pick.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">Tap "Pick a title" and let the app choose from your shortlist or from all your matches, things you've both already liked. On your own, it picks from your shortlist or from everything you've liked. The winner lands right at the top.</p>
-    <div class="phone-frame">
-      <div class="phone-shell tilt-right">
-        <video autoplay loop muted playsinline aria-label="Decide Right Now feature: shuffling through movie posters and landing on a pick, which then appears at the top of the Matches list">
-          <source src="../assets/images/thrum-decide-right-now.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top: 56px;">
-  <div class="wrap" style="text-align:center;">
-    <p class="section-label">Taste</p>
-    <h2 class="section-title">The data behind your taste, finally.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:left;">The Taste tab maps what you like by genre, and shows how your own taste shifts depending on who you're swiping with. Compare your solo likes with your likes in each group, and let Discover turn your likes into daily picks. As you swipe and match, new match insights, shareable as a card, are delivered to your app weekly.</p>
-    <div class="phone-pair">
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell">
-            <img src="../assets/images/thrum-screen-taste-map.jpg" alt="Screenshot of the Taste tab's genre map: bubbles sized by how many titles the user likes in each genre, with Sci-Fi the largest at 29 of 54 likes while paired with Pierce" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Map</figcaption>
-      </figure>
-      <figure class="phone-fig">
-        <div class="phone-frame">
-          <div class="phone-shell tilt-right">
-            <img src="../assets/images/thrum-screen-taste-compare.jpg" alt="Screenshot of the Taste tab's Compare view: bars comparing the user's likes by genre when swiping solo and when paired with Pierce, under the sentence You like more horror when swiping solo, and more action when paired with Pierce" width="720" height="1565" loading="lazy">
-          </div>
-        </div>
-        <figcaption>Compare</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<div class="band">
-  <blockquote>Deciding what to watch used to take the whole evening. Now it's a swipe.</blockquote>
-</div>
-
-<section class="final-cta">
-  <h2 class="section-title" style="margin-bottom: 10px;">Download Thrum.</h2>
-  <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center;">Thrum is live on the App Store and Google Play. Swipe through movies on your own, or with the people you actually watch with.</p>
-  <div class="cta-row">
-    <a href="https://apps.apple.com/us/app/thrum-movie-matching-app/id6795717175?itscg=30200&itsct=apps_box_badge&mttnsubad=6795717175" style="display: inline-block;">
-      <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1790640000" alt="Download on the App Store" style="width: 246px; height: 82px; vertical-align: middle; object-fit: contain;" />
-    </a>
-    <a href="https://play.google.com/store/apps/details?id=com.thrummoviefinder.thrum" aria-label="Get Thrum on Google Play" style="display: inline-block;">
-      <img src="../assets/images/google-play-badge.png" alt="Get it on Google Play" class="gplay-badge gplay-badge-lg" />
-    </a>
   </div>
 </section>
 
@@ -828,7 +165,9 @@ full_bleed: true
       <p>Coded with Claude by Anthropic.</p>
       <p><a href="https://thrum-pearl.vercel.app/privacy.html">Privacy Policy</a> · <a href="https://thrum-pearl.vercel.app/accessibility.html">Accessibility</a></p>
       <p><a href="mailto:thrummoviefinder@gmail.com">thrummoviefinder@gmail.com</a></p>
-      <p>Last updated: December 4, 2026</p>
+      <p>Last updated: December 19, 2026</p>
     </div>
   </div>
 </footer>
+
+</div>
