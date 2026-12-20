@@ -80,9 +80,19 @@ full_bleed: true
       </div>
     </div>
     <div class="tn-film">
-      <video controls playsinline preload="metadata" poster="../assets/images/thrum-promo-poster-web.jpg" aria-label="Short film about Thrum: pick your streaming services and your mood, swipe on movies, see your taste and picks, invite a friend, get an It's a match banner, and see all your matches in one place. It has music and on-screen captions, and no spoken words.">
+      <video id="tn-film" controls autoplay muted playsinline preload="auto" poster="../assets/images/thrum-promo-poster-web.jpg" aria-label="Short film about Thrum: pick your streaming services and your mood, swipe on movies, see your taste and picks, invite a friend, get an It's a match banner, and see all your matches in one place. It has music and on-screen captions, and no spoken words.">
         <source src="../assets/images/thrum-promo-v14-web.mp4" type="video/mp4">
       </video>
+      <script>
+        /* Starts muted. People who ask their device for less motion get a paused film instead. */
+        (function () {
+          var v = document.getElementById('tn-film');
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            v.removeAttribute('autoplay');
+            v.pause();
+          }
+        })();
+      </script>
     </div>
   </div>
 </section>
