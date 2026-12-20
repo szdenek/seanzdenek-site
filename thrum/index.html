@@ -53,7 +53,8 @@ full_bleed: true
   .tn .footer-cols { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; max-width:960px; margin:0 auto; flex-wrap:wrap; }
   .tn .footer-col { flex:1; min-width:300px; }
   .tn .footer-col-tmdb { text-align:right; }
-  .tn .tmdb-logo { width:170px; height:auto; margin:0 0 12px auto; display:block; }
+  .tn .tmdb-logo-link { display:block; width:170px; margin:0 0 12px auto; }
+  .tn .tmdb-logo { width:100%; height:auto; display:block; }
   .tn .footer-col p { max-width:480px; }
   .tn .footer-col-tmdb p { margin-left:auto; }
 
@@ -68,7 +69,7 @@ full_bleed: true
     .tn-shots figure, .tn-shots.four figure { width: calc(50% - 10px); }
     .tn .footer-col-tmdb { text-align:left; }
     .tn .footer-col-tmdb p { margin-left:0; }
-    .tn .tmdb-logo { margin: 0 0 12px; }
+    .tn .tmdb-logo-link { margin: 0 0 12px; }
   }
   /* Click a screenshot to see it larger */
   .tn-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -208,7 +209,7 @@ full_bleed: true
       <p>Last updated: December 19, 2026</p>
     </div>
     <div class="footer-col footer-col-tmdb">
-      <img src="tmdb_logo_short.svg" alt="The Movie Database logo" class="tmdb-logo">
+      <a href="https://www.themoviedb.org" target="_blank" rel="noopener" class="tmdb-logo-link"><img src="tmdb_logo_short.svg" alt="The Movie Database (TMDB)" class="tmdb-logo"></a>
       <p>This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>.</p>
       <p>Streaming availability data provided by <a href="https://www.justwatch.com" target="_blank" rel="noopener">JustWatch</a>.</p>
     </div>
