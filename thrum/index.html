@@ -6,6 +6,8 @@ image: /assets/images/thrum-og-image.png
 full_bleed: true
 ---
 <style>
+  /* No white gap between the nav and the dark band, or below the footer (same rule the home page uses) */
+  .page-content:has(.tn-hero) { padding-top: 0; padding-bottom: 0; }
   .tn { --ink:#111; --ink-soft:#595959; --link:#1a5fb4; font-size:18.4px; line-height:1.6; color:var(--ink); }
   .tn a { color:var(--link); }
   .tn-wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
