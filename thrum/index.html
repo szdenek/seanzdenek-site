@@ -10,7 +10,7 @@ full_bleed: true
   .page-content:has(.tn-hero) { padding-top: 0; padding-bottom: 0; }
   .tn { --ink:#111; --ink-soft:#595959; --link:#1a5fb4; font-size:18.4px; line-height:1.6; color:var(--ink); }
   .tn a { color:var(--link); }
-  .tn-wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  .tn-wrap { max-width: 1008px; margin: 0 auto; padding: 0 24px; }
   .tn-text { max-width: 680px; }
   .tn p { margin: 0 0 1em; }
   .tn h2 { font-size: 28px; line-height: 1.2; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.01em; }
@@ -37,7 +37,11 @@ full_bleed: true
   .tn-shots figure { margin:0; width:210px; }
   .tn-shots img { display:block; width:100%; height:auto; border-radius:20px; border:1px solid rgba(0,0,0,.18); }
   .tn-shots figcaption { margin-top:10px; font-size:15px; line-height:1.4; color:var(--ink-soft); }
-  .tn-shots.four figure { width:195px; }
+  .tn-shots.four figure { width:222px; }
+  @media (min-width: 761px) {
+    .tn-shots { flex-wrap: nowrap; }
+    .tn-shots.four figure { flex: 0 1 222px; min-width: 0; }
+  }
 
   .tn dl { margin: 0; }
   .tn dt { font-weight:700; margin-top: 18px; }
@@ -46,7 +50,7 @@ full_bleed: true
   .tn footer { border-top: 1px solid rgba(0,0,0,.12); padding: 32px 24px 48px; text-align:left; background:#fff; }
   .tn footer p { font-size: 15px; color:#595959; margin: 4px 0; }
   .tn footer a { color:#595959; }
-  .tn .footer-cols { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; max-width:920px; margin:0 auto; flex-wrap:wrap; }
+  .tn .footer-cols { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; max-width:960px; margin:0 auto; flex-wrap:wrap; }
   .tn .footer-col { flex:1; min-width:300px; }
   .tn .footer-col-tmdb { text-align:right; }
   .tn .tmdb-logo { width:170px; height:auto; margin:0 0 12px auto; display:block; }
