@@ -70,6 +70,18 @@ full_bleed: true
     .tn .footer-col-tmdb p { margin-left:0; }
     .tn .tmdb-logo { margin: 0 0 12px; }
   }
+  /* Click a screenshot to see it larger */
+  .tn-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .tn-zoom { display:block; width:100%; margin:0; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:zoom-in; border-radius:20px; }
+  .tn-zoom:focus-visible { outline:3px solid #1a4fb3; outline-offset:3px; }
+  .tn-lb { width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:transparent; color:#fff; overflow:auto; }
+  .tn-lb::backdrop { background:rgba(10,12,14,.9); }
+  .tn-lb-inner { min-height:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:64px 16px 28px; }
+  .tn-lb img { display:block; width:auto; height:auto; max-width:100%; max-height:calc(100vh - 170px); max-height:calc(100dvh - 170px); border-radius:20px; }
+  .tn-lb-cap { max-width:520px; margin:16px 0 0; font-size:16px; line-height:1.45; text-align:center; color:#e8e8e8; }
+  .tn-lb-close { position:fixed; top:14px; right:14px; z-index:1; min-width:44px; min-height:44px; padding:8px 16px; border:2px solid #fff; border-radius:24px; background:#14181b; color:#fff; font:inherit; font-size:16px; cursor:pointer; }
+  .tn-lb-close:hover { background:#000; }
+  .tn-lb-close:focus-visible { outline:3px solid #80b8ff; outline-offset:3px; }
 </style>
 
 <div class="tn">
@@ -189,5 +201,45 @@ full_bleed: true
     </div>
   </div>
 </footer>
+
+<dialog id="tn-lb" class="tn-lb" aria-label="Screenshot, larger view">
+  <button type="button" class="tn-lb-close">Close</button>
+  <div class="tn-lb-inner">
+    <img src="" alt="">
+    <p class="tn-lb-cap"></p>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('tn-lb');
+  if (!dlg || !dlg.showModal) return;
+  var big = dlg.querySelector('img'), cap = dlg.querySelector('.tn-lb-cap'), last = null;
+  document.querySelectorAll('.tn-shots figure').forEach(function (fig) {
+    var pic = fig.querySelector('img'), c = fig.querySelector('figcaption');
+    if (!pic) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tn-zoom';
+    var hint = document.createElement('span');
+    hint.className = 'tn-sr'; hint.textContent = 'View larger: ';
+    pic.parentNode.insertBefore(b, pic);
+    b.appendChild(hint); b.appendChild(pic);
+    b.addEventListener('click', function () {
+      last = b;
+      big.src = pic.currentSrc || pic.src;
+      big.alt = pic.alt;
+      cap.textContent = c ? c.textContent : '';
+      dlg.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+  });
+  dlg.addEventListener('click', function (e) {
+    if (!e.target.closest('img, .tn-lb-cap')) dlg.close();
+  });
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    if (last) last.focus();
+  });
+})();
+</script>
 
 </div>
